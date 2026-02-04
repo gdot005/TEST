@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAJAMUGAM | Clean & Friendly Solutions</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Outfit Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        cream: '#FDFCF8',
+                    },
+                    boxShadow: {
+                        'soft-blue': '0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 10px 10px -5px rgba(15, 23, 42, 0.02)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-slate-900 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-stone-50/80 backdrop-blur-md sticky top-0 z-50 px-6 py-5 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="{{ url_for('index') }}" class="text-2xl font-bold tracking-tight text-slate-900">GAJAMUGAM</a>
+            <div class="hidden md:flex space-x-10 text-sm font-semibold">
+                <a href="{{ url_for('about') }}" class="hover:text-blue-600 transition">About</a>
+                <a href="{{ url_for('services') }}" class="hover:text-blue-600 transition">Services</a>
+                <a href="{{ url_for('contact') }}" class="group bg-slate-900 text-stone-50 px-6 py-2.5 rounded-full hover:bg-slate-800 transition flex items-center gap-2">
+                    <span>Contact Us</span>
+                    <span class="transform transition-transform group-hover:translate-x-1">→</span>
+                </a>
+            </div>
+            <div class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- Mega Footer -->
+    <footer class="bg-slate-900 text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Column 1: Brand -->
+            <div>
+                <h3 class="text-2xl font-bold">GAJAMUGAM</h3>
+                <p class="mt-4 text-slate-400 text-sm">
+                    Crafting elegant solutions for complex problems. We help businesses achieve their full potential through strategic insights and beautiful design.
+                </p>
+            </div>
+
+            <!-- Column 2: Links -->
+            <div>
+                <h3 class="text-lg font-semibold">Links</h3>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li><a href="{{ url_for('index') }}" class="text-slate-400 hover:text-white transition">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" class="text-slate-400 hover:text-white transition">About</a></li>
+                    <li><a href="{{ url_for('services') }}" class="text-slate-400 hover:text-white transition">Services</a></li>
+                    <li><a href="{{ url_for('contact') }}" class="text-slate-400 hover:text-white transition">Contact</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-white transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Connect -->
+            <div>
+                <h3 class="text-lg font-semibold">Subscribe to our Newsletter</h3>
+                <div class="mt-4 flex">
+                    <input type="email" placeholder="Enter your email" class="w-full px-4 py-2.5 rounded-l-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button class="bg-blue-600 text-white px-6 py-2.5 rounded-r-md hover:bg-blue-700 transition">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-slate-700 text-center text-slate-400 text-sm">
+            &copy; 2026 GAJAMUGAM STRATEGIC SOLUTIONS. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+</body>
+</html>

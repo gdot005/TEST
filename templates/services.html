@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% from 'macros.html' import service_card %}
+
+{% block content %}
+<section class="bg-stone-50 py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-slate-900 text-4xl md:text-5xl font-bold tracking-tight mb-4">Our Services</h2>
+            <p class="text-slate-500 text-lg">Tailored strategies for sustainable growth</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {{ service_card('Digital Solutions', 'lightbulb', "Innovative tech for business growth. We build the architecture of tomorrow's industry leaders.", 'blue', '0') }}
+            {{ service_card('Renewable Energy', 'seedling', "Sustainable power for the future. Engineering the transition to a carbon-neutral global economy.", 'emerald', '100') }}
+            {{ service_card('Finance & Investment', 'chart-pie', "Strategic planning for maximum returns. Optimizing capital allocation across diverse global markets.", 'indigo', '200') }}
+            {{ service_card('Global Trade', 'globe', "Navigating international markets. Streamlining supply chains and cross-border logistics.", 'red', '300') }}
+            {{ service_card('Market Analysis', 'chart-line', "In-depth insights for informed decisions. Identifying trends and opportunities for competitive advantage.", 'yellow', '400') }}
+            {{ service_card('Consulting Services', 'hands-helping', "Expert guidance for strategic challenges. Partnering with clients to achieve their business objectives.", 'purple', '500') }}
+        </div>
+    </div>
+</section>
+{% endblock %}
